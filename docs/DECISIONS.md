@@ -1,0 +1,38 @@
+# Decision log
+
+Last updated: 25 December 2026.
+
+## Confirmed
+
+| ID | Decision | Rationale |
+|---|---|---|
+| D-001 | Build a domain-agnostic multimodal agentic RAG platform. | Reusable engineering project with modern ML and retrieval capabilities. |
+| D-002 | Scientific research intelligence is the first use case. | Meaningful text, table and figure retrieval and evaluation. |
+| D-003 | FinTech is a future extension. | Reuse core engine with financial data, rules and tools. |
+| D-004 | Target ML engineering portfolio value. | Demonstrate actual model work and end-to-end engineering evidence. |
+| D-005 | Plan requirements and technologies before implementation. | Learn and agree scope before coding. |
+| D-006 | Local constraints: Windows, 16 GB RAM, integrated GPU; prefer free tools. | Keep workflow feasible on the user's hardware. |
+| D-007 | Use Markdown context files to hand off work between ChatGPT and terminal Codex. | Preserve project context and avoid repeated repository analysis. |
+| D-008 | Use Pinecone as primary vector database (Starter preferred). Approved 25 December 2026. | Managed cloud service, fits initial hardware and budget constraints. |
+| D-009 | Make vector storage provider-independent and provision migration and recovery to Qdrant or another compatible provider. Approved 25 December 2026. | Avoid dependence on one vendor; permit growth, outage recovery and feature-driven changes. |
+| D-010 | Follow the Learning and Development Workflow in AGENTS.md. Confirmed 25 December 2026. | Build independent ML engineering skills through guided practice, approval before implementation and confirmation before advancing. |
+
+## Open decisions
+
+| ID | Topic | Candidate direction |
+|---|---|---|
+| O-001 | Working name and repository | DeepRetrieve; reuse AdvancedTrack or new repository. |
+| O-002 | MVP scope and main user workflow | Research-paper comparison with page citations; confirm modalities and input types. |
+| O-003 | Datasets and evaluation | Public paper corpus, text/visual benchmarks and document-level splits. |
+| O-004 | Retrieval, visual and generative models | CPU-friendly baseline, compare stronger models before selection. |
+| O-005 | Infrastructure | Pinecone primary; local Docker services where needed; hosted GPU and wider deployment undecided. |
+| O-006 | Training and evaluation strategy | Contrastive retriever fine-tuning and held-out ablations. |
+| O-007 | Acceptance targets and timeline | Measure baselines before setting numbers; 14-week roadmap proposed. |
+| O-008 | Agent workflow | Custom Python or LangGraph; retry and budget policy. |
+| O-009 | FinTech and graph expansion | Future scope; no commitment to schedule or tool. |
+| O-010 | Testing and deployment standards | Agree targeted automated/manual checks, UI and serving expectations. |
+| O-011 | Provider recovery policy | Confirm supported operations and model modalities, initial cold versus warm standby, sync method, recovery targets and cost; automatic failover remains a proposal. |
+
+## Update convention
+
+When a decision is approved, record its date, chosen option, reasoning and implications. Keep proposals separate until settled. If a confirmed decision changes, record the superseding decision and update the affected documents. Routine implementation choices may be documented as appropriate without requiring user approval.
