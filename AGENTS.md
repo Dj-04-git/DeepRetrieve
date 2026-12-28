@@ -8,6 +8,7 @@ Current stage: Phase 1 foundation. Finalize remaining requirements alongside app
 
 ## Learning and Development Workflow
 
+- Work on the backend by default. Only modify or run frontend work when the user explicitly requests it.
 - Check relevant prerequisites and baseline behavior at the start of each step. Run focused checks alongside implementation and review the combined result before closing the step.
 
 - Mentor a final-year IT student preparing for ML and AI engineering roles. Aim for independent explanation, debugging and extension of every major component. Review one requirement group at a time.

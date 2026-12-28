@@ -18,6 +18,15 @@ class ConfigTests(unittest.TestCase):
         settings = load_settings()
         self.assertEqual(settings.log_level, "INFO")
         self.assertEqual(settings.data_dir, self.root / "data")
+        self.assertEqual(settings.max_pdf_bytes, 52428800)
+        self.assertEqual(settings.max_pdf_pages, 500)
+
+    def test_pdf_limits_must_be_positive_integers(self):
+        for key in ("DEEPRETRIEVE_MAX_PDF_BYTES", "DEEPRETRIEVE_MAX_PDF_PAGES"):
+            for value in ("0", "-1", "1.5", ""):
+                with self.subTest(key=key, value=value), patch.dict(os.environ, {key: value}):
+                    with self.assertRaisesRegex(ValueError, key):
+                        load_settings()
 
     def test_reads_file_and_resolves_relative_path(self):
         self.env_file.write_text(

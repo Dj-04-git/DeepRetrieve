@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from pypdf import PdfWriter
+
 from deepretrieve.models import Document, DocumentStatus
 from deepretrieve.registration import register_document
 
@@ -16,12 +18,15 @@ class RegistrationTests(unittest.TestCase):
         self.enterContext(patch.dict("os.environ", clear=True))
         self.documents = self.root / "data" / "documents"
         self.source = self.root / "paper.PDF"
-        # Synthetic bytes exercise storage, independent of PDF parsing.
-        self.source.write_bytes(b"%PDF-1.7\nexample\n%%EOF")
+        self.writer = PdfWriter()
+        self.writer.add_blank_page(width=612, height=792)
+        self.writer.write(self.source)
 
     def test_stores_large_copy_and_reloadable_record(self):
-        content = self.source.read_bytes() + b"x" * (1024 * 1024)
-        self.source.write_bytes(content)
+        self.writer.add_attachment("payload.bin", b"x" * (1024 * 1024))
+        self.writer.write(self.source)
+        content = self.source.read_bytes()
+        self.assertGreater(len(content), 1024 * 1024)
         doc = register_document(self.source, domain="finance")
         folder = self.documents / hashlib.sha256(content).hexdigest()
         self.assertEqual(doc.storage_path, folder / "original.pdf")
@@ -44,7 +49,8 @@ class RegistrationTests(unittest.TestCase):
     def test_changed_contents_preserve_first_copy(self):
         original = self.source.read_bytes()
         first = register_document(self.source)
-        self.source.write_bytes(original + b"changed")
+        self.writer.add_blank_page(width=612, height=792)
+        self.writer.write(self.source)
         second = register_document(self.source)
         self.assertNotEqual(first.document_id, second.document_id)
         self.assertEqual(first.storage_path.read_bytes(), original)
@@ -66,7 +72,7 @@ class RegistrationTests(unittest.TestCase):
         ]:
             with self.subTest(source=source), self.assertRaises(error):
                 register_document(source)
-        self.assertEqual(list(self.documents.iterdir()), [])
+        self.assertFalse(self.documents.exists())
 
     def test_write_failure_cleans_staging_and_allows_retry(self):
         with patch.object(Path, "write_text", side_effect=OSError("disk full")):
