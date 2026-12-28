@@ -1,6 +1,6 @@
 # Decision log
 
-Last updated: 28 December 2026.
+Last updated: 29 December 2026.
 
 ## Confirmed
 
@@ -19,6 +19,30 @@ Last updated: 28 December 2026.
 | D-011 | 28 December 2026. Adopt Group 1 scope in REQUIREMENTS.md and refine remaining requirements during development. | Start with reproducible local PDF ingestion and defer remote sources. |
 | D-012 | 28 December 2026. Initial development baseline uses Python 3.12, venv, unittest and a root package. | Verified locally without external runtime dependencies. Revisit compatibility when selecting ML tools. |
 | D-013 | 28 December 2026. Track application dependencies in requirements.txt. Use standard-library settings and console logging for Step 1.2. | No external runtime packages required. Environment variables override local settings. |
+
+## Document model
+
+D-014 (28 December 2026). Use Pydantic 2.11.2 for validated document revisions and JSON serialization. Keep UUID and revision number stable during processing. The shared model accepts domain-specific metadata and is independent of persistence.
+
+## Local registration
+
+D-015 (28 December 2026). Stage the PDF and JSON record together under the configured data root, then publish the directory under its SHA-256 checksum. In the single-user library identical content reuses the original registration. Changed content receives a new ID until explicit revision management is implemented.
+
+## PDF validation
+
+D-016 (28 December 2026). Use pypdf 6.14.2 in strict mode before publishing the staged copy. Reject encryption and unreadable page trees. Start with configurable limits of 50 MiB and 500 pages, pending measurements on representative papers.
+
+## Local web workspace
+
+D-017 (28 December 2026). Use React and Vite in frontend/ with a Python FastAPI adapter in backend/. Share validation, registration and the existing local library across CLI and browser. Serve the build on loopback with Uvicorn. Customer authentication, deployment and multi-user isolation remain open.
+
+## Duplicate review
+
+D-018 (29 December 2026). Byte identity alone reuses a registration. Matching NFC and whitespace-normalized extracted text flags distinct files for review because images and layout can vary. Store a versioned digest for new records and compute legacy digests without rewriting original metadata.
+
+## Metadata persistence
+
+D-019 (29 December 2026). Use Python's built-in SQLite for the local catalog. Constrain checksum and document ID/version uniqueness. Preserve PDF and JSON files as recovery inputs. Publishing files before the SQL insert lets a later library read reconcile an interrupted registration.
 
 ## Open decisions
 
