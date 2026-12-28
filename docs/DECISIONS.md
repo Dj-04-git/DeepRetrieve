@@ -20,6 +20,14 @@ Last updated: 28 December 2026.
 | D-012 | 28 December 2026. Initial development baseline uses Python 3.12, venv, unittest and a root package. | Verified locally without external runtime dependencies. Revisit compatibility when selecting ML tools. |
 | D-013 | 28 December 2026. Track application dependencies in requirements.txt. Use standard-library settings and console logging for Step 1.2. | No external runtime packages required. Environment variables override local settings. |
 
+## Document model
+
+D-014 (28 December 2026). Use Pydantic 2.11.2 for validated document revisions and JSON serialization. Keep UUID and revision number stable during processing. The shared model accepts domain-specific metadata and is independent of persistence.
+
+## Local registration
+
+D-015 (28 December 2026). Stage the PDF and JSON record together under the configured data root, then publish the directory under its SHA-256 checksum. In the single-user library identical content reuses the original registration. Changed content receives a new ID until explicit revision management is implemented.
+
 ## Open decisions
 
 | ID | Topic | Candidate direction |

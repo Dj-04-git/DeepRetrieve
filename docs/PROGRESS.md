@@ -14,7 +14,9 @@ Phase 1 foundation. Requirements review continues alongside development.
 | Initial context package | Complete | AGENTS.md and planning documents prepared. |
 | Step 0.4 functional requirements | In progress | Group 1 scope approved. Detailed limits and later groups remain open. |
 | Step 1.1 development environment | Complete | See verification below. |
-| Step 1.2 configuration and logging | Complete | 28 December 2026. Settings, .env template, console logger and tests verified. Four logging tests and all 12 tests passed with python -m unittest. Step 1.3 awaits confirmation. |
+| Step 1.2 configuration and logging | Complete | 28 December 2026. Settings, .env template, console logger and tests verified. Four logging tests and all 12 tests passed with python -m unittest. |
+| Step 1.3 document model | Complete | 28 December 2026. Added deepretrieve/models, tests/test_document.py and Pydantic in requirements.txt. Six model tests and 18 total passed. Network blocked, reused local packages verified against installed RECORD hashes. pip check passed. |
+| Step 1.4 document registration and local storage | Complete | 28 December 2026. deepretrieve/registration.py and tests/test_registration.py. Fixed inconsistent recorded size on reimport. Eight registration tests and 26 total passed with unittest. pip check passed. Synthetic storage fixtures only. |
 | Technology and model selection | In progress | Pinecone selected; remaining candidates await scope decisions. |
 | Vector-provider portability and recovery design | Planned | D-008/D-009 documented; implement adapter, rebuild capability and alternative-provider recovery during approved milestones. |
 | Dataset and evaluation design | Pending | Confirm licensing, splits, metrics and corpus. |
