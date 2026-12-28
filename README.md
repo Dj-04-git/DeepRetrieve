@@ -1,26 +1,19 @@
-# DeepRetrieve | Codex project context
+# DeepRetrieve
 
-Initial planning package for the Domain-Agnostic Multimodal Agentic RAG Platform.
+A domain-independent RAG platform for scientific research intelligence. Step 1.1 provides the local Python environment and package skeleton.
 
-**Prepared:** 23 December 2026  
-**Updated:** 25 December 2026  
-**Stage:** Requirements and technology selection  
-**Working name:** DeepRetrieve
+## Windows development setup
 
-## Use in Windows
+Run PowerShell from the repository root with Python 3.12. Create the environment once with `python -m venv .venv`. Skip creation if it already exists.
 
-1. Extract the ZIP into the project directory so AGENTS.md is at the repository root and the Markdown documents are in docs/.
-2. If integrating with an existing repository such as AdvancedTrack, review any existing AGENTS.md or documentation and merge the guidance before replacing files. The choice to reuse that repository is still open.
-3. In Command Prompt, change to the project directory (example):
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip check
+```
 
-   ```cmd
-   cd /d D:\DeepRetrieve
-   codex
-   ```
+Expect two passing foundation tests and no broken requirements. Using the environment executable directly avoids shell activation. The root package imports from the checkout. No package installation is required.
 
-4. Give Codex the following initial prompt:
-
-   > Read AGENTS.md and docs/HANDOFF.md. We are still defining project requirements and technologies. Review only the relevant project context and decisions. Summarize the approved scope and help finalize the functional and non-functional requirements. Do not generate application code or install dependencies during this planning step. Record decisions we actually approve.
+Declare shared runtime dependencies in `pyproject.toml` as they are approved. Keep development tools separate from runtime dependencies. The initial tests use the standard library. Keep local secrets in environment variables and private files under ignored `data/`. No credentials are needed and no .env file is loaded. Deployment configuration remains open.
 
 ## Working with ChatGPT and Codex
 
@@ -39,5 +32,3 @@ Use this repository as the shared reference. Discuss requirements and design in 
 - [HANDOFF.md](docs/HANDOFF.md) — concise session handoff.
 
 Pinecone is the confirmed primary vector database. Provider portability and recovery requirements are documented in ARCHITECTURE.md and REQUIREMENTS.md. Qdrant is the first planned alternative.
-
-All documents are editable Markdown. No application source or dependency installation is included.

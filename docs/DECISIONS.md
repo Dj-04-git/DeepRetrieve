@@ -1,6 +1,6 @@
 # Decision log
 
-Last updated: 25 December 2026.
+Last updated: 28 December 2026.
 
 ## Confirmed
 
@@ -16,6 +16,8 @@ Last updated: 25 December 2026.
 | D-008 | Use Pinecone as primary vector database (Starter preferred). Approved 25 December 2026. | Managed cloud service, fits initial hardware and budget constraints. |
 | D-009 | Make vector storage provider-independent and provision migration and recovery to Qdrant or another compatible provider. Approved 25 December 2026. | Avoid dependence on one vendor; permit growth, outage recovery and feature-driven changes. |
 | D-010 | Follow the Learning and Development Workflow in AGENTS.md. Confirmed 25 December 2026. | Build independent ML engineering skills through guided practice, approval before implementation and confirmation before advancing. |
+| D-011 | 28 December 2026. Adopt Group 1 scope in REQUIREMENTS.md and refine remaining requirements during development. | Start with reproducible local PDF ingestion and defer remote sources. |
+| D-012 | 28 December 2026. Initial development baseline uses Python 3.12, venv, unittest and a root package. | Verified locally without external runtime dependencies. Revisit compatibility when selecting ML tools. |
 
 ## Open decisions
 
