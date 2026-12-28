@@ -1,6 +1,6 @@
 # DeepRetrieve
 
-A domain-independent RAG platform for scientific research intelligence. Step 1.1 provides the local Python environment and package skeleton.
+A domain-independent RAG platform for scientific research intelligence. The foundation includes local settings and console logging.
 
 ## Windows development setup
 
@@ -11,9 +11,24 @@ Run PowerShell from the repository root with Python 3.12. Create the environment
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Expect two passing foundation tests and no broken requirements. Using the environment executable directly avoids shell activation. The root package imports from the checkout. No package installation is required.
+Expect 12 passing tests and no broken requirements. Using the environment executable directly avoids shell activation. The root package imports from the checkout. No package installation is required.
 
-Declare shared runtime dependencies in `pyproject.toml` as they are approved. Keep development tools separate from runtime dependencies. The initial tests use the standard library. Keep local secrets in environment variables and private files under ignored `data/`. No credentials are needed and no .env file is loaded. Deployment configuration remains open.
+Keep application dependencies in `requirements.txt`. Only the standard library is needed today.
+
+## Settings and logging
+
+Optionally copy `.env.example` to `.env` if the local file is absent. Use unquoted KEY=VALUE lines and full-line comments. Environment variables override the file, followed by built-in defaults. Keep credentials out of the template.
+
+- `DEEPRETRIEVE_LOG_LEVEL` defaults to INFO. DEBUG, WARNING, ERROR and CRITICAL are also supported.
+- `DEEPRETRIEVE_DATA_DIR` defaults to ./data relative to the project root. Loading settings does not create directories.
+
+Call `configure_logging()` at startup. Modules inside the package can then use `logging.getLogger(__name__)`. To check console output from PowerShell with the default settings, run
+
+```powershell
+.\.venv\Scripts\python.exe -c "from deepretrieve.logger import configure_logging; configure_logging().info('Ready')"
+```
+
+Expect a timestamp followed by ` | INFO | deepretrieve | Ready` on standard error.
 
 ## Working with ChatGPT and Codex
 

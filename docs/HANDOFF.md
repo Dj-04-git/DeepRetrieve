@@ -9,8 +9,8 @@
 
 **Previous experience:** AdvancedTrack prototype used Python, Sentence Transformers, Qdrant, document ingestion and Gemini. It is a possible starting point; repository reuse is undecided.
 
-**Latest accomplishment:** Step 1.1 verified on Windows with Python 3.12.6. See README for commands. Group 1 scope recorded in REQUIREMENTS.md. No ingestion code or model benchmarks yet.
+**Latest accomplishment:** Step 1.2 settings and console logging verified on Windows. All 12 tests passed. See README for commands. No ingestion code or model benchmarks yet.
 
-**Next action:** Await confirmation before Step 1.2 (configuration and logging). Explain options and proposed files before implementation. Finalize remaining requirements alongside development.
+**Next action:** Await confirmation before Step 1.3 (document data model). Keep explanations short and work one file at a time unless the user requests a batch.
 
 **Session instructions:** Follow the current user request and AGENTS.md. Update this short handoff, PROGRESS.md and any relevant decisions when the session advances. Keep the planning files synchronized with the user's confirmed choices.

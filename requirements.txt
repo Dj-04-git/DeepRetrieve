@@ -1,0 +1,2 @@
+# DeepRetrieve application dependencies
+# No third-party packages are required yet.
