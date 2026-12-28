@@ -18,6 +18,7 @@ Last updated: 28 December 2026.
 | D-010 | Follow the Learning and Development Workflow in AGENTS.md. Confirmed 25 December 2026. | Build independent ML engineering skills through guided practice, approval before implementation and confirmation before advancing. |
 | D-011 | 28 December 2026. Adopt Group 1 scope in REQUIREMENTS.md and refine remaining requirements during development. | Start with reproducible local PDF ingestion and defer remote sources. |
 | D-012 | 28 December 2026. Initial development baseline uses Python 3.12, venv, unittest and a root package. | Verified locally without external runtime dependencies. Revisit compatibility when selecting ML tools. |
+| D-013 | 28 December 2026. Track application dependencies in requirements.txt. Use standard-library settings and console logging for Step 1.2. | No external runtime packages required. Environment variables override local settings. |
 
 ## Open decisions
 

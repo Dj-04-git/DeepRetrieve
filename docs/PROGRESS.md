@@ -13,7 +13,8 @@ Phase 1 foundation. Requirements review continues alongside development.
 | Select project and initial use case | Complete | D-001 through D-003. |
 | Initial context package | Complete | AGENTS.md and planning documents prepared. |
 | Step 0.4 functional requirements | In progress | Group 1 scope approved. Detailed limits and later groups remain open. |
-| Step 1.1 development environment | Complete | See verification below. Step 1.2 configuration and logging awaits confirmation. |
+| Step 1.1 development environment | Complete | See verification below. |
+| Step 1.2 configuration and logging | Complete | 28 December 2026. Settings, .env template, console logger and tests verified. Four logging tests and all 12 tests passed with python -m unittest. Step 1.3 awaits confirmation. |
 | Technology and model selection | In progress | Pinecone selected; remaining candidates await scope decisions. |
 | Vector-provider portability and recovery design | Planned | D-008/D-009 documented; implement adapter, rebuild capability and alternative-provider recovery during approved milestones. |
 | Dataset and evaluation design | Pending | Confirm licensing, splits, metrics and corpus. |
