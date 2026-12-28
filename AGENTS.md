@@ -4,9 +4,11 @@
 
 Build DeepRetrieve (working name), a domain-agnostic multimodal agentic RAG platform, with scientific research intelligence as the first application and financial document intelligence as a future extension. The goal is a strong ML engineering portfolio project with real model experiments, reproducible evaluation and a deployable system.
 
-Current stage: planning. No implementation is authorized by the initial context package alone. Follow the user's current request and the decisions documented in the repository.
+Current stage: Phase 1 foundation. Finalize remaining requirements alongside approved development steps.
 
 ## Learning and Development Workflow
+
+- Check relevant prerequisites and baseline behavior at the start of each step. Run focused checks alongside implementation and review the combined result before closing the step.
 
 - Mentor a final-year IT student preparing for ML and AI engineering roles. Aim for independent explanation, debugging and extension of every major component. Review one requirement group at a time.
 - Before each milestone, explain its objective, underlying theory and math with simple examples, project need, alternatives and trade-offs, proposed changes and affected files. Wait for explicit approval before implementing.

@@ -1,7 +1,7 @@
 # Latest handoff
 
-**Updated:** 25 December 2026  
-**Stage:** Planning
+**Updated:** 28 December 2026
+**Stage:** Phase 1 foundation
 
 **Project:** Domain-Agnostic Multimodal Agentic RAG Platform (DeepRetrieve, working name).
 
@@ -9,10 +9,8 @@
 
 **Previous experience:** AdvancedTrack prototype used Python, Sentence Transformers, Qdrant, document ingestion and Gemini. It is a possible starting point; repository reuse is undecided.
 
-**Latest accomplishment:** Confirmed Pinecone primary and provider-independent storage with Qdrant or another compatible alternative. Updated design for recoverable index artifacts, migration, health/readiness and failover. Read the provider section of ARCHITECTURE.md when relevant. Implementation is pending.
+**Latest accomplishment:** Step 1.1 verified on Windows with Python 3.12.6. See README for commands. Group 1 scope recorded in REQUIREMENTS.md. No ingestion code or model benchmarks yet.
 
-**Next action:** Phase 0, Step 0.4. Review one requirement group at a time under D-010. First confirm the target user and scientific workflow (O-002). Comparing selected papers with page citations is proposed. Corpus, modalities and answer format remain open.
-
-**Open:** Exact repository/name, models, remaining stack, datasets, recovery policy and quality thresholds, UI and deployment. No implementation or new-project benchmark has been verified.
+**Next action:** Await confirmation before Step 1.2 (configuration and logging). Explain options and proposed files before implementation. Finalize remaining requirements alongside development.
 
 **Session instructions:** Follow the current user request and AGENTS.md. Update this short handoff, PROGRESS.md and any relevant decisions when the session advances. Keep the planning files synchronized with the user's confirmed choices.

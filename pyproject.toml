@@ -1,0 +1,5 @@
+[project]
+name = "deepretrieve"
+version = "0.1.0.dev0"
+requires-python = ">=3.12,<3.13"
+dependencies = []

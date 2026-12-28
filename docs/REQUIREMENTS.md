@@ -1,6 +1,20 @@
 # Requirements (draft)
 
-**Status:** Proposed for review. Scope, use-case direction and provider portability (FR-17, FR-18, NFR-10 and NFR-11) are confirmed in DECISIONS.md. Other feature priorities and acceptance thresholds need approval.
+**Status:** Group 1 scope and provider portability are confirmed. Remaining groups and thresholds are under review.
+
+## Group 1 - Document ingestion and management
+
+Approved scope, 28 December 2026. Start with a single local user and permitted public scientific PDFs. Keep domain metadata extensible. Parsing behavior belongs to Group 2.
+
+| Priority | Capability | Acceptance check |
+|---|---|---|
+| P0 | Single, multiple and directory imports | Report each file once. Reject empty, malformed, protected or unsupported files with reasons while valid files continue. Limits remain configurable. |
+| P0 | Registration and storage | Preserve the original locally with stable document and version IDs, source, fingerprint and persistent metadata. Renaming identical bytes creates no duplicate record or vectors. |
+| P0 | Browse and manage | List, filter, inspect and open originals independently of vector storage. Persist status across restarts. Only ready documents are searchable. |
+| P0 | Retry and reprocess | Resume interrupted batches, retry failures and explicitly reprocess without duplicating active evidence. Summary counts reconcile with submitted files. |
+| P0 | Deletion | Immediately exclude deleted documents, track pending cleanup of originals and derived data, and verify rebuilds cannot restore deleted evidence. |
+| P1 | Extensions | Support metadata edits, collections, revision history and traceable URL or research API imports. |
+| P2 | Automation | Scheduled imports skip unchanged documents. |
 
 ## Functional requirements
 
@@ -21,7 +35,7 @@ Priorities: P0 = proposed initial vertical slice; P1 = proposed flagship capabil
 | FR-11 | P1 | Route queries, decompose complex questions, retrieve again on weak evidence, then verify answers. | Agent stops within configured limits; logs actions, evidence and failure state. |
 | FR-12 | P1 | Provide programmatic API and a usable demo. | User can index a supported document, query it and inspect citations. |
 | FR-13 | P1 | Track model and dataset versions, evaluation runs and operational traces. | Selected runs can be reproduced and failures traced without exposing sensitive data. |
-| FR-14 | P1 | Support document updates or deletion. | A document revision does not return stale evidence, and deletion removes its index references. |
+| FR-14 | P0 deletion, P1 revisions | Manage document lifecycle. | Deletion follows Group 1 checks. Revisions exclude stale evidence. |
 | FR-15 | P2 | Add graph retrieval for entity or citation relationships. | Measure incremental retrieval benefit on a suitable benchmark. |
 | FR-16 | P2 | Add domain adapter and financial document intelligence. | Research and finance can use a shared retrieval contract with distinct evaluation and tools. |
 | FR-17 | P0 (confirmed capability) | Select the vector storage provider through configuration behind a shared contract. | Core retrieval and ingestion use the contract; provider-specific SDKs stay in adapters. Test equivalent upsert, search, filtering, fetch and deletion semantics on ready providers. |

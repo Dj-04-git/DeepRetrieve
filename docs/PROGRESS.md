@@ -1,10 +1,10 @@
 # Project progress
 
-Last updated: 25 December 2026.
+Last updated: 28 December 2026.
 
 ## Current phase
 
-Planning. The project direction is confirmed in DECISIONS.md. Pinecone primary and vector-provider migration/recovery are confirmed. Remaining requirements, technology stack, dataset, architecture and weekly plan are drafts. No source code, repository setup, training runs, installed dependencies, or deployment for this new project have been verified.
+Phase 1 foundation. Requirements review continues alongside development.
 
 ## Milestone tracker
 
@@ -12,7 +12,8 @@ Planning. The project direction is confirmed in DECISIONS.md. Pinecone primary a
 |---|---|---|
 | Select project and initial use case | Complete | D-001 through D-003. |
 | Initial context package | Complete | AGENTS.md and planning documents prepared. |
-| Step 0.4 functional requirements | In progress | 25 December 2026. Recorded teaching workflow in AGENTS.md and D-010. Review target user and scientific workflow first (O-002). Awaiting approval. |
+| Step 0.4 functional requirements | In progress | Group 1 scope approved. Detailed limits and later groups remain open. |
+| Step 1.1 development environment | Complete | See verification below. Step 1.2 configuration and logging awaits confirmation. |
 | Technology and model selection | In progress | Pinecone selected; remaining candidates await scope decisions. |
 | Vector-provider portability and recovery design | Planned | D-008/D-009 documented; implement adapter, rebuild capability and alternative-provider recovery during approved milestones. |
 | Dataset and evaluation design | Pending | Confirm licensing, splits, metrics and corpus. |
@@ -20,6 +21,23 @@ Planning. The project direction is confirmed in DECISIONS.md. Pinecone primary a
 | Implementation and model experiments | Pending | Start after an approved implementation milestone. |
 | Deployment and final benchmark | Pending | Record measured results when available. |
 | FinTech extension | Future | Scope after scientific baseline. |
+
+## 28 December 2026 readiness check
+
+Created .venv, .gitignore, pyproject.toml, deepretrieve package and tests/test_foundation.py. Updated README and planning records. Python 3.12.6 imported SQLite 3.45.3. Verified isolated interpreter, both README tests passed, pip check passed and git check-ignore covered secrets, environment, data, artifacts and PDFs. No ingestion or ML functionality tested.
+
+## Step 0.4 review order
+
+1. Document ingestion and management
+2. Document parsing and preprocessing
+3. Chunking and embedding generation
+4. Vector storage and provider independence
+5. Basic and advanced retrieval
+6. Multimodal document understanding
+7. Answer generation and citations
+8. Agentic capabilities
+9. Model training and evaluation
+10. Monitoring and deployment
 
 ## Historical context
 
